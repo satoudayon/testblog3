@@ -1,0 +1,39 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const posts = (await getCollection("blog"))
+  .filter((post) => !post.data.draft)
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+---
+
+<BaseLayout
+  title="記事一覧 | Learning Blog"
+  description="Astro + Decap CMS + Netlify で作る学習用ブログの記事一覧"
+>
+  <section class="hero">
+    <p class="eyebrow">Static Blog Playground</p>
+    <h1>記事一覧</h1>
+    <p class="lead">
+      Astro で表示して、Decap CMS で記事を管理して、Netlify にそのまま載せる練習用のブログです。
+    </p>
+  </section>
+
+  <section class="post-list" aria-label="ブログ記事一覧">
+    {posts.map((post) => (
+      <article class="post-card">
+        <p class="post-date">
+          {post.data.pubDate.toLocaleDateString("ja-JP", {
+            year: "numeric",
+            month: "long",
+            day: "numeric"
+          })}
+        </p>
+        <h2>
+          <a href={`/blog/${post.slug}/`}>{post.data.title}</a>
+        </h2>
+        <p>{post.data.description}</p>
+      </article>
+    ))}
+  </section>
+</BaseLayout>

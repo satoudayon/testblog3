@@ -1,0 +1,40 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = "Astro + Decap CMS + Netlify で作る学習用ブログ"
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="/blog/">Learning Blog</a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="/blog/">記事一覧</a>
+          <a href="/admin/">CMS</a>
+        </nav>
+      </header>
+      <main class="site-main">
+        <slot />
+      </main>
+      <footer class="site-footer">
+        <p>Astro + Decap CMS + Netlify starter</p>
+      </footer>
+    </div>
+  </body>
+</html>

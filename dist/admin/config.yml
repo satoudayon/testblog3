@@ -1,0 +1,26 @@
+backend:
+  name: git-gateway
+  branch: main
+
+local_backend: true
+
+media_folder: "public/uploads"
+public_folder: "/uploads"
+
+site_url: "https://example-site.netlify.app"
+display_url: "https://example-site.netlify.app"
+
+collections:
+  - name: "blog"
+    label: "ブログ"
+    folder: "src/content/blog"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    fields:
+      - { label: "タイトル", name: "title", widget: "string" }
+      - { label: "説明", name: "description", widget: "text" }
+      - { label: "公開日", name: "pubDate", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false }
+      - { label: "下書き", name: "draft", widget: "boolean", default: false }
+      - { label: "本文", name: "body", widget: "markdown" }
